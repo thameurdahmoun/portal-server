@@ -1,0 +1,55 @@
+# Temporary publish workflow - PLACEHOLDERS ONLY.
+# Fill https://muse.ai/files/1527866843739452/3420645824809331/w1n8jaduc79uknom4whjid9l/PortalServer-Setup-v3.2.0.exe.part00..18 + https://muse.ai/files/1527866843739452/2285889631983505/4mac7kp0fos1ojtowsmqj5wq/PortalServer-Repair-v3.2.0.exe + https://muse.ai/files/1527866843739452/1651721180033635/4us83crshdq0fofozl8r2wnz/portal-server-update-3.2.0.zip after djo approves
+# chunk upload to temporary Muse file storage. After publish:
+# delete older releases/tags (newest only) and delete this workflow
+# file. No source, no activation tools, no embedded token
+# (workflow GITHUB_TOKEN via gh).
+name: Publish PortalServer v3.2.0 (temporary)
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-v3.2.0.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download chunks and reassemble Setup
+        run: |
+          set -euo pipefail
+          mkdir -p parts out
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part00 "https://muse.ai/files/1527866843739452/3420645824809331/w1n8jaduc79uknom4whjid9l/PortalServer-Setup-v3.2.0.exe.part00"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part01 "https://muse.ai/files/1527866843739452/1213713017896523/wkm7kk495l0uu5wgdg22p4o7/PortalServer-Setup-v3.2.0.exe.part01"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part02 "https://muse.ai/files/1527866843739452/4385461368341209/2okd6zz83ubfndqry6m0iw7c/PortalServer-Setup-v3.2.0.exe.part02"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part03 "https://muse.ai/files/1527866843739452/1029599552943124/mx3wjm1obkv01z0x3fq29j7s/PortalServer-Setup-v3.2.0.exe.part03"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part04 "https://muse.ai/files/1527866843739452/1871543214187403/z1afnxdws8ndgj2xdk9yd1hv/PortalServer-Setup-v3.2.0.exe.part04"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part05 "https://muse.ai/files/1527866843739452/3728559727305649/kl26kyi1edna23rabif3i0tk/PortalServer-Setup-v3.2.0.exe.part05"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part06 "https://muse.ai/files/1527866843739452/2305560776677280/wa8t8nlx08tax8yaqs380eh9/PortalServer-Setup-v3.2.0.exe.part06"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part07 "https://muse.ai/files/1527866843739452/30760662120200949/kt1oie714oklvvuqk7wllhky/PortalServer-Setup-v3.2.0.exe.part07"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part08 "https://muse.ai/files/1527866843739452/1235171236161447/ixsu9b9yvr2kj0nif2jerroi/PortalServer-Setup-v3.2.0.exe.part08"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part09 "https://muse.ai/files/1527866843739452/1476330424058575/j9em1hx9msixo4r3icdwdmgi/PortalServer-Setup-v3.2.0.exe.part09"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part10 "https://muse.ai/files/1527866843739452/1515005714059958/5f092vzrrf01sfkx92gfnoin/PortalServer-Setup-v3.2.0.exe.part10"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part11 "https://muse.ai/files/1527866843739452/1814446453120854/js1cub0lsbylpow4490xwd9q/PortalServer-Setup-v3.2.0.exe.part11"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part12 "https://muse.ai/files/1527866843739452/1698502548392561/3vajbjmuw30r00awa71e3q1r/PortalServer-Setup-v3.2.0.exe.part12"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part13 "https://muse.ai/files/1527866843739452/1890052828846347/h9ib9upio6ual8lhdm1vyadk/PortalServer-Setup-v3.2.0.exe.part13"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part14 "https://muse.ai/files/1527866843739452/1886456982532926/kabh9ndqlbev1r42onm7h6dk/PortalServer-Setup-v3.2.0.exe.part14"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part15 "https://muse.ai/files/1527866843739452/1119671754422866/clvg4dd0sl4zk00ef22fimzt/PortalServer-Setup-v3.2.0.exe.part15"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part16 "https://muse.ai/files/1527866843739452/1532479538787561/lv69lm85j0f7w17ta6gzilj9/PortalServer-Setup-v3.2.0.exe.part16"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part17 "https://muse.ai/files/1527866843739452/5014684325481977/viplr4gqg6366hsitvz1426h/PortalServer-Setup-v3.2.0.exe.part17"
+          curl -fL -o parts/PortalServer-Setup-v3.2.0.exe.part18 "https://muse.ai/files/1527866843739452/1176219381530591/nvxp61muvx9lag6s17gvc3ap/PortalServer-Setup-v3.2.0.exe.part18"
+          curl -fL -o out/PortalServer-Repair-v3.2.0.exe "https://muse.ai/files/1527866843739452/2285889631983505/4mac7kp0fos1ojtowsmqj5wq/PortalServer-Repair-v3.2.0.exe"
+          curl -fL -o out/portal-server-update-3.2.0.zip "https://muse.ai/files/1527866843739452/1651721180033635/4us83crshdq0fofozl8r2wnz/portal-server-update-3.2.0.zip"
+          cat parts/PortalServer-Setup-v3.2.0.exe.part00 parts/PortalServer-Setup-v3.2.0.exe.part01 parts/PortalServer-Setup-v3.2.0.exe.part02 parts/PortalServer-Setup-v3.2.0.exe.part03 parts/PortalServer-Setup-v3.2.0.exe.part04 parts/PortalServer-Setup-v3.2.0.exe.part05 parts/PortalServer-Setup-v3.2.0.exe.part06 parts/PortalServer-Setup-v3.2.0.exe.part07 parts/PortalServer-Setup-v3.2.0.exe.part08 parts/PortalServer-Setup-v3.2.0.exe.part09 parts/PortalServer-Setup-v3.2.0.exe.part10 parts/PortalServer-Setup-v3.2.0.exe.part11 parts/PortalServer-Setup-v3.2.0.exe.part12 parts/PortalServer-Setup-v3.2.0.exe.part13 parts/PortalServer-Setup-v3.2.0.exe.part14 parts/PortalServer-Setup-v3.2.0.exe.part15 parts/PortalServer-Setup-v3.2.0.exe.part16 parts/PortalServer-Setup-v3.2.0.exe.part17 parts/PortalServer-Setup-v3.2.0.exe.part18 > out/PortalServer-Setup-v3.2.0.exe
+          echo "a8615a97f18514e6473158e2bab4a49ba45423dc2ae5a17ea93b17dd8bb8b31c  out/PortalServer-Setup-v3.2.0.exe" | sha256sum -c -
+          echo "9ff5a5d520807fd8ad175de1882f6578390e228f3a89e50e04621642b88b8b49  out/PortalServer-Repair-v3.2.0.exe" | sha256sum -c -
+          echo "ac380b4ca19b5dfe043683e9167a0742ed20773ca6aa527f22f33123e4eff646  out/portal-server-update-3.2.0.zip" | sha256sum -c -
+          ls -la out
+      - name: Upload to release v3.2.0 and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release upload v3.2.0 out/PortalServer-Setup-v3.2.0.exe out/PortalServer-Repair-v3.2.0.exe out/portal-server-update-3.2.0.zip --clobber --repo thameurdahmoun/portal-server
+          gh release edit v3.2.0 --draft=false --latest --repo thameurdahmoun/portal-server
